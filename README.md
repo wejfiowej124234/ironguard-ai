@@ -1,6 +1,21 @@
-# IronGuard-AI
+# IronGuard-AI - AI Security Layer
 
-An AI-based security layer for blockchain wallet applications using reinforcement learning.
+> 🤖 AI-powered blockchain security using Deep Q-Network reinforcement learning
+
+---
+
+## 🌐 Iron Blockchain Wallet Ecosystem
+
+| # | Project | Description | Repository |
+|---|---------|-------------|------------|
+| 1️⃣ | **IronCore** | 🎯 钱包后端 - Backend API Server | [→ Visit](https://github.com/wejfiowej124234/IronCore) |
+| 2️⃣ | **IronForge** | 🌐 前端钱包 - Web Wallet | [→ Visit](https://github.com/wejfiowej124234/IronForge) |
+| 3️⃣ | **IronLink-DApp** | 📱 移动端 - Mobile DApp Wallet | [→ Visit](https://github.com/wejfiowej124234/IronLink-DApp) |
+| 4️⃣ | **IronGuard-AI** | 🤖 AI安全 - AI Security Layer | 👉 **[You are here]** |
+| 5️⃣ | **IronVault-XR** | 🥽 智能眼镜 - AR/VR Wallet | [→ Visit](https://github.com/wejfiowej124234/IronVault-XR) |
+| 6️⃣ | **Attack-Defense** | ⚔️ 攻防知识库 - Security Knowledge Base | [→ Visit](https://github.com/wejfiowej124234/Attack-Defense) |
+
+---
 
 ## Overview
 
@@ -8,11 +23,12 @@ IronGuard-AI uses Deep Q-Network (DQN) reinforcement learning to detect potentia
 
 ## Features
 
-- Threat detection using DQN reinforcement learning
-- Adversarial self-play training (red team vs blue team)
-- Support for common attack vectors (phishing, malicious contracts, etc.)
-- Integration with blockchain wallet applications
-- Low latency inference (<10ms)
+- **Threat Detection**: Real-time security threat identification using DQN
+- **Adversarial Training**: Red team vs blue team self-play learning
+- **Attack Coverage**: Protection against [77+ attack types](https://github.com/wejfiowej124234/Attack-Defense)
+- **Low Latency**: <10ms inference time
+- **WASM Integration**: Browser deployment support
+- **Continuous Learning**: Model improves through adversarial competition
 
 ## Architecture
 
@@ -60,11 +76,11 @@ ironguard-ai/
 
 ```bash
 # Clone repository
-git clone https://github.com/DarkCrab-Rust/ironguard-ai.git
+git clone https://github.com/wejfiowej124234/ironguard-ai.git
 cd ironguard-ai
 
 # Run self-play training
-cargo run --release --example self_play
+cargo run --release --example train
 
 # Results will be saved to models/
 ```
@@ -72,13 +88,15 @@ cargo run --release --example self_play
 ### Inference
 
 ```rust
-use ironguard_ai::InferenceEngine;
+use ironguard_ai::ThreatDetector;
 
-let engine = InferenceEngine::load("models/best_defender.bin")?;
-let threat_score = engine.evaluate(&wallet_state)?;
+let detector = ThreatDetector::new()?;
+let result = detector.check_transaction(&tx)?;
 
-if threat_score > 0.7 {
-    // High risk detected, take defensive action
+match result.risk_level {
+    RiskLevel::Low => proceed(),
+    RiskLevel::Medium => warn_user(),
+    RiskLevel::High => block_transaction(),
 }
 ```
 
@@ -93,12 +111,14 @@ The system uses adversarial self-play:
 
 ## Attack Types Supported
 
+See [Attack-Defense Knowledge Base](https://github.com/wejfiowej124234/Attack-Defense) for complete list:
+
 - Phishing URLs
 - Malicious smart contracts
 - Replay attacks
 - Man-in-the-middle
 - Social engineering
-- And more...
+- And 72+ more attack types...
 
 ## Defense Actions
 
@@ -136,22 +156,16 @@ Current test coverage: 96%+
 
 ## Integration
 
-### With Rust Backend
+### With IronCore Backend
 
 ```rust
 use ironguard_ai::ThreatDetector;
 
 let detector = ThreatDetector::new()?;
 let result = detector.check_transaction(&tx)?;
-
-match result.risk_level {
-    RiskLevel::Low => proceed(),
-    RiskLevel::Medium => warn_user(),
-    RiskLevel::High => block_transaction(),
-}
 ```
 
-### With Web Frontend (WASM)
+### With IronForge (WASM)
 
 ```javascript
 import init, { detect_threat } from './ironguard_ai.js';
@@ -165,9 +179,9 @@ if (risk > 0.7) {
 
 ## Performance
 
-- Inference: <10ms per evaluation
-- Memory: ~50MB loaded model
-- Training: ~2 hours on modern CPU (100K episodes)
+- **Inference**: <10ms per evaluation
+- **Memory**: ~50MB loaded model
+- **Training**: ~2 hours on modern CPU (100K episodes)
 
 ## Development Status
 
@@ -181,12 +195,11 @@ MIT License - see [LICENSE](LICENSE) for details
 
 Contributions welcome via pull requests. Please include tests for new features.
 
-## Related Projects
-
-- **Backend API**: [Rust-Blockchain-Secure-Wallet](https://github.com/DarkCrab-Rust/Rust-Blockchain-Secure-Wallet)
-- **Mobile DApp**: [IronLink-DApp](https://github.com/DarkCrab-Rust/IronLink-DApp)
-- **Web Wallet**: [IronForge](https://github.com/DarkCrab-Rust/IronForge)
-
 ## Contact
 
-GitHub Issues: https://github.com/DarkCrab-Rust/ironguard-ai/issues
+- Issues: https://github.com/wejfiowej124234/ironguard-ai/issues
+- Repository: https://github.com/wejfiowej124234/ironguard-ai
+
+---
+
+**Built with ❤️ to secure Web3**
