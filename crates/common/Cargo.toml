@@ -1,0 +1,19 @@
+[package]
+name = "common"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Common types, errors, and utilities for IronGuard AI security system"
+repository = "https://github.com/DarkCrab-Rust/ironguard-ai"
+readme = "../../README.md"
+keywords = ["security", "ai", "blockchain", "wallet", "dqn"]
+categories = ["cryptography", "algorithms", "development-tools"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml = "0.8"
+
+[features]
+default = []

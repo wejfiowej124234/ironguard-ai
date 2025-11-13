@@ -1,0 +1,29 @@
+[package]
+name = "offensive-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Red Team AI - Adversarial attack agent for security training"
+repository = "https://github.com/DarkCrab-Rust/ironguard-ai"
+readme = "../../README.md"
+keywords = ["security", "ai", "adversarial", "red-team", "dqn"]
+categories = ["cryptography", "algorithms", "simulation"]
+
+[dependencies]
+common = { path = "../common" }
+burn.workspace = true
+burn-ndarray.workspace = true
+serde.workspace = true
+rand.workspace = true
+tracing.workspace = true
+
+[features]
+default = ["training"]
+# Training mode: includes full attack library (for training only)
+training = []
+# Inference mode: minimal attack detection (production safe)
+inference = []
+# Advanced attacks: 100+ attack variants (MVP 2.0)
+advanced-attacks = ["training"]
+

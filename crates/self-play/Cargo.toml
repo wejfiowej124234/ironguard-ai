@@ -1,0 +1,35 @@
+[package]
+name = "self-play"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Self-play training orchestrator for adversarial AI agents"
+repository = "https://github.com/DarkCrab-Rust/ironguard-ai"
+readme = "../../README.md"
+keywords = ["ai", "reinforcement-learning", "self-play", "training", "dqn"]
+categories = ["algorithms", "simulation", "machine-learning"]
+
+[dependencies]
+common = { path = "../common" }
+offensive-ai = { path = "../offensive-ai" }
+defensive-ai = { path = "../defensive-ai" }
+burn.workspace = true
+burn-ndarray.workspace = true
+tokio.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dependencies.rayon]
+workspace = true
+optional = true
+
+[features]
+default = ["training"]
+# Training mode: full training capabilities
+training = []
+# Metrics collection: detailed training metrics
+metrics = []
+# Parallel training: multi-threaded episode generation
+parallel = ["rayon"]
+

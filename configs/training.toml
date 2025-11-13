@@ -1,0 +1,22 @@
+# Training configuration
+
+[training]
+episodes = 10000
+batch_size = 32
+learning_rate = 0.0001
+gamma = 0.99
+
+[epsilon]
+start = 1.0
+end = 0.1
+decay = 5000
+
+[model]
+hidden_dim1 = 64
+hidden_dim2 = 32
+output_dim = 6
+
+[save]
+checkpoint_every = 1000
+output_dir = "models/"
+

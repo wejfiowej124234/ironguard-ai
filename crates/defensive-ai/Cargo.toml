@@ -1,0 +1,33 @@
+[package]
+name = "defensive-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Blue Team AI - Defense agent with LLM-powered threat detection"
+repository = "https://github.com/DarkCrab-Rust/ironguard-ai"
+readme = "../../README.md"
+keywords = ["security", "ai", "defense", "blue-team", "dqn"]
+categories = ["cryptography", "algorithms", "development-tools"]
+
+[dependencies]
+common = { path = "../common" }
+burn.workspace = true
+burn-ndarray.workspace = true
+serde.workspace = true
+rand.workspace = true
+tracing.workspace = true
+
+[dependencies.candle-core]
+workspace = true
+optional = true
+
+[features]
+default = ["training"]
+# Training mode: full feature set
+training = []
+# Inference mode: optimized for production
+inference = []
+# LLM enhancement: code understanding (MVP 2.0)
+llm = ["candle-core"]
+

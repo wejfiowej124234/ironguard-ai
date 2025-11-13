@@ -1,0 +1,26 @@
+# 开发文档（本地保留）
+IRONSHIELD_MVP_FOCUSED.md
+每日开发任务详细计划_IronShield.md
+
+# Rust编译产物
+/target
+Cargo.lock
+
+# 模型文件
+*.bin
+*.onnx
+models/
+
+# 日志
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db
